@@ -5,8 +5,11 @@ ruby file: ".ruby-version"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
-# Use postgresql as the database for Active Record
-gem "pg", "~> 1.1"
+# Use postgresql as the database for Active Record.
+# Compiled from source (not the precompiled gem with its bundled libpq) so it
+# links against the PostgreSQL installation's own libpq: PostgreSQL 17 locally
+# (pg_config set in .bundle/config, see .envrc.example) and the system libpq on Heroku/CI.
+gem "pg", "~> 1.6", force_ruby_platform: true
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 

@@ -1,0 +1,30 @@
+# Template for the project-local toolchain. Copy and adjust for your machine:
+#
+#   cp .envrc.example .envrc && source .envrc     (or use direnv)
+#
+# .envrc is gitignored: it is machine-specific and may hold secrets.
+#
+# Required versions: Ruby (see .ruby-version), Node (see .node-version),
+# PostgreSQL 17. Any install method works; the paths below match one
+# side-by-side setup (RVM Ruby, Node tarball, Postgres.app) that leaves
+# other projects' versions untouched.
+#
+# One-time: compile the pg gem against your PostgreSQL 17 libpq:
+#   bundle config set --local build.pg --with-pg-config=/Applications/Postgres.app/Contents/Versions/17/bin/pg_config
+
+# Ruby + project gemset (RVM)
+export GEM_HOME="$HOME/.rvm/gems/ruby-3.4.13@acme-salary-management"
+export GEM_PATH="$GEM_HOME:$HOME/.rvm/gems/ruby-3.4.13@global"
+export MY_RUBY_HOME="$HOME/.rvm/rubies/ruby-3.4.13"
+export RUBY_VERSION="ruby-3.4.13"
+unset BUNDLE_PATH BUNDLE_BIN
+
+# Ruby, Node 22 and PostgreSQL 17 client tools first on PATH
+export PATH="$GEM_HOME/bin:$HOME/.rvm/gems/ruby-3.4.13@global/bin:$MY_RUBY_HOME/bin:$HOME/.local/opt/node-v22.23.5-darwin-x64/bin:/Applications/Postgres.app/Contents/Versions/17/bin:$PATH"
+
+# Local PostgreSQL 17 (read by config/database.yml and the psql/pg_* tools)
+export PGHOST=localhost
+export PGPORT=5433
+export PGUSER=postgres
+# export PGPASSWORD=...   # only if your local server requires one
+export ACME_PGDATA="$HOME/.local/var/acme-salary-management/pg17"
