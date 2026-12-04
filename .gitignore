@@ -27,3 +27,9 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+# Frontend build output (produced by `npm run build`, and on Heroku at deploy).
+/node_modules
+/frontend/node_modules
+/frontend/dist
+/public/assets
+

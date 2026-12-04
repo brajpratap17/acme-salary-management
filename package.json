@@ -1,0 +1,12 @@
+{
+  "name": "acme-salary-management",
+  "private": true,
+  "description": "Build orchestration for the single Heroku app: compiles the React frontend (frontend/) for Rails to serve.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "npm --prefix frontend ci --include=dev && npm --prefix frontend run build && rm -rf public/assets && cp -R frontend/dist/assets public/assets",
+    "heroku-postbuild": "npm run build"
+  }
+}

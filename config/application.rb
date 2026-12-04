@@ -40,5 +40,9 @@ module AcmeSalaryManagement
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+
+    # Built React app shell, served by FrontendController for client-side routes.
+    # Produced by `npm run build` (see package.json); its assets go to public/assets.
+    config.x.frontend.index_path = Rails.root.join("frontend/dist/index.html")
   end
 end
